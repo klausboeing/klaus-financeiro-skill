@@ -1,0 +1,68 @@
+{
+  "_sobre": "EXEMPLO com serviços e valores fictícios. Copie para <FINANCEIRO_DIR>/financas-analysis/plano/assinaturas.json.",
+  "atualizado_em": "2027-01-01",
+  "vigente_desde": "2027-01",
+  "nota": "Lista de assinaturas digitais usada pelo monitor (acompanhar.py) e pelo placar (gamificacao.py). 'rx' casa com recebedor + descrição em maiúsculas. 'avulsas' = compras únicas que pareciam assinatura.",
+  "ativas": [
+    {
+      "nome": "Streaming de vídeo",
+      "rx": "STREAMING ?VIDEO",
+      "esperado": 39.9,
+      "dia": 5,
+      "fonte": "Cartão principal"
+    },
+    {
+      "nome": "Assistente de IA",
+      "rx": "ASSISTENTE ?IA",
+      "esperado": 99.9,
+      "dia": 10,
+      "fonte": "Cartão principal"
+    },
+    {
+      "nome": "Armazenamento em nuvem",
+      "rx": "NUVEM",
+      "esperado": 9.99,
+      "dia": 7,
+      "fonte": "Cartão principal",
+      "nunca_cancelada": true,
+      "nota": "continua ativa; um mês sem cobrança não conta como cancelamento"
+    },
+    {
+      "nome": "Música",
+      "rx": "MUSICA ?APP",
+      "esperado": 21.9,
+      "dia": 18,
+      "fonte": "Cartão principal"
+    }
+  ],
+  "canceladas": [
+    {
+      "nome": "Editor de vídeo",
+      "rx": "EDITOR ?VIDEO",
+      "valor": 50,
+      "ultima_cobranca": "2026-12-17",
+      "renovacao": "2027-01-17",
+      "cancelada_em": "2026-12-31"
+    }
+  ],
+  "rebaixadas": [
+    {
+      "nome": "Assistente de IA",
+      "de": 250,
+      "para": 99.9,
+      "em": "2026-12-31",
+      "primeira_cobranca_nova": "2027-01-10"
+    }
+  ],
+  "avulsas": [
+    {
+      "nome": "Créditos de API",
+      "rx": "CREDITOS API",
+      "valor": 25,
+      "data": "2026-12-17",
+      "fonte": "Cartão principal",
+      "recorrente": false
+    }
+  ],
+  "total_ativas_esperado": 171.69
+}

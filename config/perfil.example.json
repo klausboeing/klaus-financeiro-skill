@@ -1,0 +1,199 @@
+{
+  "_sobre": "Regras pessoais de mapeamento. Copie para config/perfil.json e ajuste. Não coloque CPF completo aqui: use só o fragmento mascarado que o extrato mostra (formato CPF ***.XXX.XXX-**). O CPF do titular, se necessário, vai na variável de ambiente FINANCEIRO_CPF_TITULAR e nunca é impresso.",
+  "nomes": {
+    "titular": "Titular",
+    "conjuge": "Cônjuge",
+    "conta_pj": "Conta PJ",
+    "reserva_aplicada": "Reserva aplicada",
+    "placar": "Placar da família",
+    "grupo_whatsapp": "Finanças"
+  },
+  "titular": {
+    "nomes_regex": "NOME COMPLETO DO TITULAR"
+  },
+  "documentos_mascarados": {
+    "conjuge": "CPF_CONJUGE",
+    "fornecedor_gas": "CPF_GAS"
+  },
+  "contas": [
+    {
+      "apelido": "Banco A conta corrente",
+      "nome_contem": "BANCO A",
+      "subtipo": "CHECKING_ACCOUNT",
+      "grupo": "dia_a_dia",
+      "principal": true
+    },
+    {
+      "apelido": "Banco A poupança do dia a dia",
+      "nome_contem": "BANCO A",
+      "subtipo": "SAVINGS_ACCOUNT",
+      "numero_termina_em": "111-1",
+      "grupo": "dia_a_dia"
+    },
+    {
+      "apelido": "Banco A poupança da reserva",
+      "nome_contem": "BANCO A",
+      "subtipo": "SAVINGS_ACCOUNT",
+      "numero_termina_em": "222-2",
+      "grupo": "colchao"
+    },
+    {
+      "apelido": "Banco B conta",
+      "nome_contem": "BANCO B",
+      "grupo": "dia_a_dia"
+    }
+  ],
+  "cartoes": [
+    {
+      "apelido": "Cartão principal",
+      "nome_contem": "CARTAO PRINCIPAL",
+      "ciclo": "principal"
+    },
+    {
+      "apelido": "Cartão Mercado Pago",
+      "nome_contem": "MERCADO PAGO",
+      "ciclo": "mercado_pago"
+    },
+    {
+      "apelido": "Cartão Banco B",
+      "nome_contem": "CARTAO B",
+      "ciclo": "bradesco"
+    },
+    {
+      "apelido": "Cartão parado",
+      "nome_contem": "CARTAO C",
+      "ciclo": "padrao",
+      "parado": true
+    }
+  ],
+  "_ciclos": "ciclo define o mês da fatura quando a compra não traz billId: principal (fecha dia 1), mercado_pago (fecha dia 9), bradesco (fecha dia 28), padrao (mês seguinte).",
+  "conta_pj": {
+    "ativa": true,
+    "grupo": "colchao",
+    "transferencias_proprias_regex": "NOME DO TITULAR|NOME DA EMPRESA DO TITULAR",
+    "extratos_por_email": "extrato semanal em CSV/OFX/PDF salvo em <FINANCEIRO_DIR>/financas-analysis/nubank/extratos/"
+  },
+  "reserva_aplicada": {
+    "arquivo": "<FINANCEIRO_DIR>/financas-analysis/nubank/guardado.json",
+    "fonte": "extrato mensal das caixinhas/reservas recebido por e-mail no dia 1º"
+  },
+  "investimento_principal": {
+    "nome_contem": "FMP",
+    "cnpj_fundo": "CNPJ_DO_FUNDO",
+    "separado_do_colchao": true
+  },
+  "fatura_pdf_cartao": "Cartão principal",
+  "faturas_informadas": [],
+  "colchao": {
+    "descricao": "reserva aplicada + conta PJ + poupança da reserva; nunca entra no saldo do dia a dia"
+  },
+  "antecipacao": {
+    "piso_minimo_caixa": 1000,
+    "metas_por_mes": {
+      "2026-12": 300,
+      "2027-01": 2200,
+      "2027-02": 3900,
+      "2027-03": 3600
+    },
+    "devolucao_colchao_por_mes": {
+      "2026-12": 1300,
+      "2027-01": 1300
+    },
+    "dia_salario": 1
+  },
+  "boletos": {
+    "janela_dias": 45,
+    "exclusoes": [
+      {
+        "nome": "Contas em débito automático",
+        "regra": "forma = débito automático"
+      },
+      {
+        "nome": "Aluguel pago a imobiliária X",
+        "emissor_contem": "IMOBILIARIA X"
+      },
+      {
+        "nome": "Condomínio pago por outra via",
+        "emissor_contem": "CONDOMINIO Y"
+      }
+    ],
+    "aliases": [
+      {
+        "nome": "Seguro do carro",
+        "emissores": [
+          "SEGURADORA A",
+          "CORRETORA A"
+        ]
+      }
+    ],
+    "incluir_faturas_cartao": [
+      "Cartão principal",
+      "Cartão Mercado Pago"
+    ]
+  },
+  "regularize": {
+    "ativo": true,
+    "portal": "https://www.regularize.pgfn.gov.br/",
+    "dia": 5,
+    "horario": "segunda a sexta, 7h às 22h (horário de Brasília), fecha em feriados",
+    "debito_automatico": true
+  },
+  "dados_atrasados_dias": 3,
+  "regras_categorizacao": {
+    "_sobre": "Padrões regionais e pessoais somados às regras genéricas do código. Ajuste com os fornecedores, mercados e farmácias da sua região.",
+    "chave_contas_fixas": "Contas fixas (internet, telefone, carro, tarifas)",
+    "agua_regex": "COMPANHIA DE AGUA",
+    "luz_regex": "COMPANHIA DE ENERGIA",
+    "gas_regex": "DISTRIBUIDORA GAS",
+    "internet_telefone_regex": "PROVEDOR INTERNET",
+    "protecao_carro_regex": "PROTECAO VEICULAR",
+    "mercados_regex": "MERCADO EXEMPLO A|MERCADO EXEMPLO B",
+    "farmacias_regex": "FARMACIA EXEMPLO",
+    "nomes_curtos_fixos": [
+      [
+        "COMPANHIA DE AGUA",
+        "Água"
+      ],
+      [
+        "COMPANHIA DE ENERGIA",
+        "Energia"
+      ],
+      [
+        "PROVEDOR INTERNET",
+        "Internet"
+      ],
+      [
+        "PROTECAO VEICULAR",
+        "Proteção carro"
+      ]
+    ],
+    "apelidos_lojas": {
+      "Mercado Exemplo": "Mercado A"
+    },
+    "padroes_lojas_cartao": [
+      [
+        "MERCADO EXEMPLO A",
+        "Mercado Exemplo A"
+      ]
+    ],
+    "regras_conta_pj": [
+      [
+        "COMPANHIA DE AGUA",
+        "Água, luz e gás",
+        "Água"
+      ],
+      [
+        "COMPANHIA DE ENERGIA",
+        "Água, luz e gás",
+        "Energia"
+      ]
+    ],
+    "rotulo_protecao_carro": "proteção do carro",
+    "rotulo_contas_fixas_longo": "Contas fixas (internet, telefone, proteção do carro, tarifas)",
+    "rotulo_contas_fixas_curto": "internet, telefone, proteção do carro, tarifas",
+    "rotulo_contas_fixas_resumo": "internet, telefone e proteção do carro",
+    "rotulo_servicos_subtitulo": "internet, telefone, proteção do carro, contador, anuidade",
+    "rotulo_fixos_pj": "água, luz e internet",
+    "casa_manutencao_regex": "LOJA CONSTRUCAO LOCAL"
+  }
+}

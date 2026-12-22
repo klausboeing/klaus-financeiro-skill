@@ -1,0 +1,153 @@
+{
+  "_sobre": "EXEMPLO com valores fictícios. Copie para <FINANCEIRO_DIR>/financas-analysis/plano/metas.json e ajuste com os seus números. As chaves de categoria precisam bater com as do motor.py.",
+  "gerado_em": "2027-01-01T00:00:00",
+  "base": "Exemplo: média dos 3 meses anteriores",
+  "renda_base": 15000,
+  "premissas": [
+    "Renda prevista = só o salário.",
+    "Gasto do mês = compras pela data (cartão e banco) + parcelas antigas pelo mês da fatura; pagamentos de fatura e transferências entre contas próprias não contam."
+  ],
+  "regras": {
+    "parcelas_novas_permitidas": 0,
+    "juros_multas_meta": 0,
+    "cheque_especial_meta": 0,
+    "gasto_total_teto_jan_abr": 15000
+  },
+  "tetos_fixos": {
+    "Financiamento da casa": 3000,
+    "Água, luz e gás": 800,
+    "Esposa (mesada da casa)": 1800,
+    "Contas fixas (internet, telefone, carro, tarifas)": 400
+  },
+  "notas_fixos": {
+    "Financiamento da casa": "prestação debitada no início do mês",
+    "Água, luz e gás": "inclui o gás pago por Pix mensal",
+    "Esposa (mesada da casa)": "Pix mensal para o cônjuge",
+    "Contas fixas (internet, telefone, carro, tarifas)": "telefone, internet, proteção do carro e tarifas"
+  },
+  "tetos_flexiveis": {
+    "Supermercado e padaria": 1400,
+    "Restaurantes e delivery": 300,
+    "Carro e transporte": 450,
+    "Saúde e farmácia": 350,
+    "Casa e manutenção": 100,
+    "Roupas e beleza": 100,
+    "Diversos": 300
+  },
+  "media_jul_set_flexiveis": {
+    "Supermercado e padaria": 2000,
+    "Restaurantes e delivery": 700,
+    "Carro e transporte": 600,
+    "Saúde e farmácia": 500,
+    "Casa e manutenção": 150,
+    "Roupas e beleza": 150,
+    "Diversos": 900
+  },
+  "plano_oficial": {
+    "nome": "Plano de exemplo",
+    "escolhido_em": "2026-12-31",
+    "teto_semanal": 750,
+    "dia_a_dia_mes": 3000,
+    "mes_vigente_desde": "2027-01",
+    "semana_vigente_desde": "2027-01-04",
+    "regra_semana": "teto da semana dividido entre as categorias na proporção dos tetos do mês",
+    "anterior": {
+      "nome": "Plano anterior",
+      "tetos_flexiveis": {
+        "Supermercado e padaria": 1800,
+        "Restaurantes e delivery": 500,
+        "Carro e transporte": 500,
+        "Saúde e farmácia": 400,
+        "Casa e manutenção": 150,
+        "Roupas e beleza": 150,
+        "Diversos": 500
+      },
+      "total": 4000,
+      "vigente_ate": "2027-01-03"
+    }
+  },
+  "assinaturas_digitais": {
+    "previsto_mes": 200,
+    "fonte": "assinaturas.json (ativas, campo esperado)"
+  },
+  "meses": {
+    "2027-01": {
+      "mes": "2027-01",
+      "renda_prevista": 15000,
+      "fatura_comprometida": 4000,
+      "parcelas_antigas": 3800,
+      "assinaturas_cartao": 200,
+      "fixos": 6000,
+      "flexiveis": 3000,
+      "gasto_total_meta": 13000,
+      "saldo_previsto": 2000,
+      "posicao_acumulada": 2000,
+      "assinaturas_digitais": 200
+    },
+    "2027-02": {
+      "mes": "2027-02",
+      "renda_prevista": 15000,
+      "fatura_comprometida": 3600,
+      "parcelas_antigas": 3400,
+      "assinaturas_cartao": 200,
+      "fixos": 6000,
+      "flexiveis": 3000,
+      "gasto_total_meta": 12600,
+      "saldo_previsto": 2400,
+      "posicao_acumulada": 4400,
+      "assinaturas_digitais": 200
+    },
+    "2027-03": {
+      "mes": "2027-03",
+      "renda_prevista": 15000,
+      "fatura_comprometida": 3200,
+      "parcelas_antigas": 3000,
+      "assinaturas_cartao": 200,
+      "fixos": 6000,
+      "flexiveis": 3000,
+      "gasto_total_meta": 12200,
+      "saldo_previsto": 2800,
+      "posicao_acumulada": 7200,
+      "assinaturas_digitais": 200
+    },
+    "2027-04": {
+      "mes": "2027-04",
+      "renda_prevista": 15000,
+      "fatura_comprometida": 2800,
+      "parcelas_antigas": 2600,
+      "assinaturas_cartao": 200,
+      "fixos": 6000,
+      "flexiveis": 3000,
+      "gasto_total_meta": 11800,
+      "saldo_previsto": 3200,
+      "posicao_acumulada": 10400,
+      "assinaturas_digitais": 200
+    },
+    "2027-05": {
+      "mes": "2027-05",
+      "renda_prevista": 15000,
+      "fatura_comprometida": 2400,
+      "parcelas_antigas": 2200,
+      "assinaturas_cartao": 200,
+      "fixos": 6000,
+      "flexiveis": 3000,
+      "gasto_total_meta": 11400,
+      "saldo_previsto": 3600,
+      "posicao_acumulada": 14000,
+      "assinaturas_digitais": 200
+    },
+    "2027-06": {
+      "mes": "2027-06",
+      "renda_prevista": 15000,
+      "fatura_comprometida": 2000,
+      "parcelas_antigas": 1800,
+      "assinaturas_cartao": 200,
+      "fixos": 6000,
+      "flexiveis": 3000,
+      "gasto_total_meta": 11000,
+      "saldo_previsto": 4000,
+      "posicao_acumulada": 18000,
+      "assinaturas_digitais": 200
+    }
+  }
+}
